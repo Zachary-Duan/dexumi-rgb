@@ -8,7 +8,7 @@ Nine bimanual demonstration recordings with head, left wrist and right wrist RGB
 
 ## Media
 
-Each preview is a single H.264 video at 30 fps. A 960 × 540 head image and two 480 × 270 wrist images share one presentation timeline. The three sources are aligned by clip start and trimmed to their common duration. This presentation does not provide sensor timestamp alignment.
+Each preview is a single H.264 video at 30 fps. A 640 × 360 head image and two 320 × 180 wrist images share one presentation timeline. The three sources are aligned by clip start and trimmed to their common duration. This presentation does not provide sensor timestamp alignment.
 
 Only compressed, silent previews are published. Detected faces and portions of the background have been obscured. The original camera files, private storage references and non-RGB data are not included.
 

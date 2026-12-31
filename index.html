@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050506">
+<meta name="description" content="从头部、左腕和右腕三个视角同步观看九项双手操作。Explore nine bimanual tasks in synchronized RGB views.">
+<meta name="robots" content="noindex,nofollow">
+<title>DexUMI · 多视角操作影像</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="screen.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" width="0" height="0">
+<defs>
+<symbol id="s-left" viewBox="0 0 24 24"><path d="m14.5 5-7 7 7 7"/></symbol>
+<symbol id="s-right" viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"/></symbol>
+<symbol id="s-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol id="s-full" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+<symbol id="s-collapse" viewBox="0 0 24 24"><path d="M9 3v6H3m18 0h-6V3m0 18v-6h6M3 15h6v6"/></symbol>
+<symbol id="s-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5.75 3.9a1 1 0 0 1 1.57-.86l13.14 8.1a1 1 0 0 1 0 1.72l-13.14 8.1a1 1 0 0 1-1.57-.86Z"/></symbol>
+<symbol id="s-pause" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4h5v16H5zm9 0h5v16h-5z"/></symbol>
+<symbol id="s-next" viewBox="0 0 24 24"><path d="M19 5v14"/><path fill="currentColor" stroke="none" d="M5 4.7v14.6L16 12z"/></symbol>
+<symbol id="s-switch" viewBox="0 0 24 24"><path d="M4 12V5h7M4 5l7 7m9 0v7h-7m7 0-7-7"/></symbol>
+<symbol id="s-repeat" viewBox="0 0 24 24"><path d="m15 2 4 4-4 4M4 11V9a3 3 0 0 1 3-3h12m-10 8-4 4 4 4m11-11v4a3 3 0 0 1-3 3H5"/></symbol>
+<symbol id="s-down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+<symbol id="s-all" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+<symbol id="s-camera" viewBox="0 0 24 24"><path d="M3 8V4h4m10 0h4v4M3 16v4h4m10 0h4v-4"/><circle cx="12" cy="12" r="4"/></symbol>
+<symbol id="s-load" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2.2 8.1M3 4v6h6"/></symbol>
+</defs>
+</svg>
+<header class="top frame">
+  <a href="#01" class="brand" aria-label="DexUMI"><img src="mark.svg" alt=""><span>Dex<b>UMI</b></span></a>
+  <nav>
+    <a class="active" href="#player" id="toPlayer" data-i18n="三视角回放|Replay"></a>
+    <button id="gallery" data-i18n="任务库|Episodes"></button>
+    <button id="info" data-i18n="数据说明|About"></button>
+  </nav>
+  <button id="fullscreen">
+    <svg class="flag" aria-hidden="true" viewBox="0 0 94 58" preserveAspectRatio="none"><path d="M1 -1V57H78L93 42V-1" vector-effect="non-scaling-stroke"/></svg>
+    <svg class="icon" aria-hidden="true"><use href="#s-full"/></svg><span></span>
+  </button>
+  <div class="languages" role="group" aria-label="Language">
+    <button lang="zh-CN" aria-pressed="true">中文</button><button lang="en" aria-pressed="false">EN</button>
+  </div>
+</header>
+<main class="frame" id="player">
+  <section class="heading">
+    <div class="count" aria-hidden="true"><span id="number">01</span><em>/</em>09</div>
+    <div class="summary"><h1 id="name" aria-live="polite">水果装袋</h1><p id="brief"></p></div>
+    <div class="arrows">
+      <button id="prev" data-label="上个任务|Previous task"><svg class="icon"><use href="#s-left"/></svg></button>
+      <button id="next" data-label="下个任务|Next task"><svg class="icon"><use href="#s-right"/></svg></button>
+    </div>
+  </section>
+  <section class="stage" aria-label="RGB">
+    <video id="stream" muted playsinline preload="metadata" disablepictureinpicture aria-hidden="true"></video>
+    <button class="feed mainview" id="primary">
+      <canvas width="960" height="540"></canvas>
+      <span class="tag"><i></i><span></span></span>
+      <div class="tech">RGB <i></i> 30 FPS</div>
+      <span id="central"><svg class="icon"><use href="#s-play"/></svg></span>
+      <div class="burn"><span id="clock">00:00.0</span></div>
+    </button>
+    <button class="feed subview" id="otherA">
+      <canvas width="480" height="270"></canvas>
+      <span class="tag"><i></i><span></span></span>
+      <span class="swap"><svg class="icon"><use href="#s-switch"/></svg></span>
+    </button>
+    <button class="feed subview" id="otherB">
+      <canvas width="480" height="270"></canvas>
+      <span class="tag"><i></i><span></span></span>
+      <span class="swap"><svg class="icon"><use href="#s-switch"/></svg></span>
+    </button>
+    <div class="error" id="error" hidden><span data-i18n="视频载入失败|Could not load the video"></span><button id="retry"><svg class="icon"><use href="#s-load"/></svg><span data-i18n="重新加载|Retry"></span></button></div>
+  </section>
+  <section class="controls">
+    <div class="playback">
+      <button id="play"><svg class="icon"><use href="#s-play"/></svg></button>
+      <button id="stepBack" data-label="上一帧|Previous frame"><svg class="icon flip"><use href="#s-next"/></svg></button>
+      <button id="stepNext" data-label="下一帧|Next frame"><svg class="icon"><use href="#s-next"/></svg></button>
+    </div>
+    <div class="timing"><span id="time">00:00</span> <em>/</em> <span id="total">00:47</span></div>
+    <div class="track" id="track">
+      <div class="base"><div id="past"></div><div id="chapters"></div></div>
+      <input type="range" value="0" min="0" max="1" step="1" id="seek" data-label="播放进度|Playback position">
+      <output id="hint" hidden></output>
+    </div>
+    <div class="options">
+      <label><svg class="icon repeat"><use href="#s-repeat"/></svg>
+        <select id="loop" data-label="播放方式|Play mode">
+          <option value="all" data-i18n="连续播放|Play all"></option>
+          <option value="one" data-i18n="单条循环|Repeat"></option>
+          <option value="stop" data-i18n="播完停止|Play once"></option>
+        </select>
+        <svg class="icon arrow"><use href="#s-down"/></svg>
+      </label>
+      <label><select id="speed" data-label="播放速度|Speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+        <svg class="icon arrow"><use href="#s-down"/></svg>
+      </label>
+    </div>
+  </section>
+  <div class="striphead">
+    <button id="openAll"><svg class="icon"><use href="#s-all"/></svg><span data-i18n="全部任务|All tasks"></span></button>
+    <span class="tip"><svg class="icon"><use href="#s-camera"/></svg><span data-i18n="点击副画面切换主视角|Select a smaller view to make it primary"></span></span>
+  </div>
+  <div id="tray" aria-label="Episodes"></div>
+</main>
+<dialog id="overlay">
+  <header><h2 id="modalTitle"></h2><button id="close" data-label="关闭|Close"><svg class="icon"><use href="#s-close"/></svg></button></header>
+  <section id="modalBody"></section>
+</dialog>
+<noscript>请启用 JavaScript 后观看。Please enable JavaScript to view the recordings.</noscript>
+</body>
+</html>
